@@ -1,0 +1,17 @@
+{
+  "name": "cineverso",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CineVerso — superplataforma cinematográfica con catálogo TMDB, cines de España, streaming ES y CineVerso AI local (Ollama).",
+  "engines": { "node": ">=22.13" },
+  "workspaces": ["server", "web"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c yellow,magenta \"npm:dev -w server\" \"npm:dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "sync": "npm run sync -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": { "concurrently": "^9.1.0" }
+}

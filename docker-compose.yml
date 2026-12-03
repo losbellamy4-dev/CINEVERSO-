@@ -1,0 +1,24 @@
+# Despliegue local completo: CineVerso + Ollama (IA local) en la misma máquina.
+#   docker compose up -d
+#   docker compose exec ollama ollama pull llama3.2:3b
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes: [ollama:/root/.ollama]
+    # Descomenta para GPU NVIDIA:
+    # deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: all, capabilities: [gpu] }] } } }
+  cineverso:
+    build: .
+    restart: unless-stopped
+    depends_on: [ollama]
+    env_file: [server/.env]
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      HOST: 0.0.0.0
+      PORT: 8787
+    ports: ["8787:8787"]
+    volumes: [cineverso-data:/app/server/data]
+volumes:
+  ollama: {}
+  cineverso-data: {}
