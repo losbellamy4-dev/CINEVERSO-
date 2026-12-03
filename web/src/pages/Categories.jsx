@@ -80,8 +80,10 @@ function CategoryCard({ cat, index, size, active, onActivate }) {
         <h3 className="cats-card-title">{cat.name}</h3>
         <p className="cats-card-tagline">{cat.tagline}</p>
         <div className="cats-card-more">
-          <p>{cat.description}</p>
-          <span className="cats-card-cta">Explorar <span aria-hidden="true">→</span></span>
+          <div>
+            <p>{cat.description}</p>
+            <span className="cats-card-cta">Explorar <span aria-hidden="true">→</span></span>
+          </div>
         </div>
       </div>
     </Link>
