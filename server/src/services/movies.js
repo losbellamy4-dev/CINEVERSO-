@@ -720,11 +720,11 @@ export async function searchAll(q, { limit = 12 } = {}) {
   const movies = ranked.slice(0, limit).map((e) => { const { _alts, ...m } = e.m; return m; });
   let correctedTitle = null;
   const top = ranked[0];
-  if (top && (usedCorrection || usedSemantic)) {
+  if (top) {
     const qWords = kwds(query);
     const tWords = new Set([...normalize(top.m.title).split(' '), ...normalize(top.m.originalTitle).split(' ')]);
     const allIn = qWords.length > 0 && qWords.every((w) => tWords.has(w));
-    if (!allIn && Math.max(top.title, top.sem) >= 0.6 && normalize(top.m.title) !== nq) correctedTitle = top.m.title;
+    if (!allIn && Math.max(top.title, top.sem) >= 0.6 && normalize(top.m.title) !== nq && normalize(top.m.originalTitle) !== nq) correctedTitle = top.m.title;
   }
   const didYouMean = (correctedTitle || usedSemantic)
     ? [...new Set(ranked.slice(correctedTitle ? 1 : 0).map((e) => e.m.title))].filter((t) => t !== correctedTitle).slice(0, 3) : [];
