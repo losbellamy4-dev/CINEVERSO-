@@ -208,3 +208,7 @@ a.aic-time:hover { background: var(--accent); color: var(--on-accent); }
   .aiw-panel:not(.is-open) { opacity: 0; }
   .aic-log { scroll-behavior: auto; }
 }
+
+/* En móvil y tablet la barra inferior ya tiene el botón IA destacado: el orbe flotante se oculta para no tapar
+   contenido (p. ej. el panel de búsqueda de cines). El panel sigue abriéndose con el evento cv:ai-open. */
+@media (max-width: 1023px) { .aiw-launcher { display: none; } }

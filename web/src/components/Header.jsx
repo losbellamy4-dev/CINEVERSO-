@@ -91,7 +91,7 @@ export default function Header() {
         <div className="header-actions">
           <button className="search-trigger" onClick={openSearch} aria-label="Buscar (Ctrl+K)">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z" /></svg>
-            <span className="search-label">Buscar películas, actores, cines…</span>
+            <span className="search-label">Buscar…</span>
             <kbd>Ctrl K</kbd>
           </button>
           <Link to="/favoritos" className="btn-icon fav-link" aria-label={`Favoritos (${favorites.length})`}>

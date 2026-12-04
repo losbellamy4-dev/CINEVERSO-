@@ -8,8 +8,11 @@ export default function CursorFX() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.documentElement.classList.add('has-cursor');
     let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, raf;
+    let shown = false;
     const move = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return; // táctil: sin cursor
       x = e.clientX; y = e.clientY;
+      if (!shown) { shown = true; rx = x; ry = y; dot.current?.classList.remove('is-hidden'); ring.current?.classList.remove('is-hidden'); }
       if (dot.current) dot.current.style.transform = `translate(${x}px, ${y}px)`;
       const t = e.target;
       const card = t.closest?.('.movie-card');
@@ -26,7 +29,7 @@ export default function CursorFX() {
     const down = () => ring.current?.classList.add('is-down');
     const up = () => ring.current?.classList.remove('is-down');
     const leave = () => { dot.current?.classList.add('is-hidden'); ring.current?.classList.add('is-hidden'); };
-    const enter = () => { dot.current?.classList.remove('is-hidden'); ring.current?.classList.remove('is-hidden'); };
+    const enter = () => { if (!shown) return; dot.current?.classList.remove('is-hidden'); ring.current?.classList.remove('is-hidden'); };
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerdown', down); window.addEventListener('pointerup', up);
     document.addEventListener('pointerleave', leave); document.addEventListener('pointerenter', enter);
@@ -39,8 +42,8 @@ export default function CursorFX() {
   }, []);
   return (
     <>
-      <div ref={dot} className="cursor-dot" aria-hidden="true" />
-      <div ref={ring} className="cursor-ring" aria-hidden="true"><span>Ver</span></div>
+      <div ref={dot} className="cursor-dot is-hidden" aria-hidden="true" />
+      <div ref={ring} className="cursor-ring is-hidden" aria-hidden="true"><span>Ver</span></div>
     </>
   );
 }

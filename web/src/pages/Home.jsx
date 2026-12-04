@@ -15,6 +15,7 @@ import '../styles/pages/home.css';
 const BRAND = 'CINEVERSO';
 const HOME_CATEGORIES = ['accion', 'ciencia-ficcion', 'terror', 'comedia', 'drama', 'animacion', 'fantasia', 'suspense-thriller', 'romance', 'anime', 'western', 'marvel'];
 const SLIDE_MS = 7000;
+const LIST_KEYS = ['hero', 'featured', 'nowPlaying', 'upcoming', 'trending', 'hiddenGems', 'classics', 'spanish'];
 
 const openAI = (q) => window.dispatchEvent(new CustomEvent('cv:ai-open', { detail: q ? { q } : {} }));
 
@@ -25,7 +26,12 @@ export default function Home() {
   const load = useCallback(() => {
     setState((s) => ({ ...s, loading: true, error: null }));
     api.home()
-      .then((data) => setState({ loading: false, error: null, data }))
+      .then((data) => {
+        const empty = !LIST_KEYS.some((k) => (data?.[k] || []).length);
+        if (data?.tmdbConfigured === false && empty) {
+          setState({ loading: false, error: { code: 'TMDB_NOT_CONFIGURED', message: 'TMDB no está configurado.' }, data: null });
+        } else setState({ loading: false, error: null, data });
+      })
       .catch((error) => setState({ loading: false, error, data: null }));
   }, []);
 

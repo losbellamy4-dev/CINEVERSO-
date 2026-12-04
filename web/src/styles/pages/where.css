@@ -1,0 +1,40 @@
+.where { padding-bottom: 40px; }
+.where-hero { padding-top: clamp(32px, 6vw, 72px); padding-bottom: 24px; }
+.where-title { font-size: clamp(3.2rem, 9vw, 6.6rem); margin: 0; }
+.where-title span { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.where-sub { max-width: 64ch; }
+.where-platforms { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; perspective: 900px; }
+.where-platform { position: relative; display: grid; justify-items: center; gap: 10px; padding: 16px 10px 12px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line);
+  transition: transform .45s var(--ease-spring), border-color var(--dur-2), box-shadow var(--dur-2), background var(--dur-2); animation: fadeUp .5s var(--ease-out) both; animation-delay: calc(var(--i) * 35ms); }
+.where-platform__logo { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; display: grid; place-items: center; background: var(--bg-3); box-shadow: 0 10px 24px -12px #000; transition: transform .45s var(--ease-spring); }
+.where-platform__logo img { width: 100%; height: 100%; object-fit: cover; }
+.where-platform__logo b { font-family: var(--font-display); font-size: 1.6rem; color: var(--accent); }
+.where-platform__name { font-size: .8rem; font-weight: 700; text-align: center; color: var(--text-2); }
+@media (hover: hover) and (pointer: fine) {
+  .where-platform:hover { transform: translateY(-6px) rotateX(8deg); border-color: var(--line-2); box-shadow: 0 24px 40px -20px #000; }
+  .where-platform:hover .where-platform__logo { transform: scale(1.12) rotate(-4deg); }
+}
+.where-platform.is-active { border-color: var(--accent); background: linear-gradient(180deg, #ffb5471f, transparent); box-shadow: 0 0 0 3px #ffb54733, 0 20px 40px -20px var(--glow); transform: translateY(-4px); }
+.where-platform.is-active::after { content: '✓'; position: absolute; top: 8px; right: 10px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: .75rem; font-weight: 900; }
+.where-hint { text-align: center; padding: 22px 0; }
+.where-results { margin-top: 28px; }
+.where-results__head { display: grid; gap: 12px; margin-bottom: 16px; }
+.where-results__head h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin: 0; }
+.where-tabs, .where-genres { display: flex; flex-wrap: wrap; gap: 8px; }
+.where-genres .chip { padding: 6px 12px; font-size: .78rem; }
+.where-count { margin: 0 0 14px; font-weight: 600; }
+.where-more { display: flex; justify-content: center; margin-top: 24px; }
+.where-lookup { margin-top: 44px; border-radius: 24px; padding: clamp(18px, 3vw, 30px); display: grid; gap: 14px; }
+.where-lookup__head h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0; }
+.where-search { display: flex; gap: 10px; flex-wrap: wrap; }
+.where-search .input { flex: 1 1 260px; }
+.where-hits { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.where-hit { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-align: left; transition: border-color var(--dur-2), transform var(--dur-2) var(--ease-out), background var(--dur-2); }
+.where-hit img, .where-hit__ph { width: 44px; height: 64px; border-radius: 8px; object-fit: cover; background: var(--bg-3); display: grid; place-items: center; flex-shrink: 0; }
+.where-hit strong { display: block; font-size: .92rem; line-height: 1.2; }
+.where-hit small { color: var(--text-3); font-size: .78rem; }
+.where-hit:hover { border-color: var(--line-2); transform: translateX(4px); }
+.where-hit.is-active { border-color: var(--accent); background: #ffb54714; }
+.where-picked { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.where-picked__title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.where-picked__title h3 { margin: 0; font-size: 1.3rem; }
